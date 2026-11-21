@@ -1,0 +1,74 @@
+#api call for creating user
+###
+POST http://127.0.0.1:8000/accounts/register/
+Content-Type: application/json
+
+{
+    "username":"react",
+    "email":"react@gmail.com",
+    "password":"pwd@123",
+    "phone":"9885559990",
+    "dob":"2001-01-05"
+}
+
+#===========================================================
+#api call for getting expenses of a user
+###
+GET http://127.0.0.1:8000/expenses/
+Authorization: Token 6d35b8a59ff100fa1bbdefb25f5679ba5ed62d9a
+
+
+#api call for adding expenses
+###
+POST http://127.0.0.1:8000/expenses/
+Content-Type: application/json
+Authorization: Basic django:pwd@123
+   
+{
+    "title":"Vegitables",
+    "category":"groceries",
+    "amount":250
+    
+}
+
+# ===========================
+#api call for checking expense
+###
+GET http://127.0.0.1:8000/expenses/3/
+Accept: application/json
+Authorization: Token 6d35b8a59ff100fa1bbdefb25f5679ba5ed62d9a
+
+
+#api call for updating expense
+###
+PUT http://127.0.0.1:8000/expenses/3/
+Content-Type: application/json
+Authorization: Basic django:pwd@123
+
+{
+    "amount":100
+}
+
+#api call for checking expense
+###
+DELETE http://127.0.0.1:8000/expenses/3/
+Accept: application/json
+Authorization: Basic django:pwd@123
+
+#api call for mothly summary
+###
+GET http://127.0.0.1:8000/expenses/summary/
+Accept: application/json
+Authorization: Token 6d35b8a59ff100fa1bbdefb25f5679ba5ed62d9a
+
+
+#===========
+#api call for token auth
+###
+POST http://127.0.0.1:8000/expenses/token/
+Content-Type: application/json
+
+{
+    "username":"django",
+    "password":"pwd@123"
+}
